@@ -222,7 +222,8 @@ BtnSaveMap.MouseButton1Click:Connect(function()
 end)
 
 -- 2. Dump Scripts Button
-local BtnDumpScripts = createButton("📜 2. Decompile Scripts (.luau)", Color3.fromRGB(200, 50, 50), 385)
+-- 🔧 CAMBIO: Cambiado ".luau" por ".lua" en el texto del botón
+local BtnDumpScripts = createButton("📜 2. Decompile Scripts (.lua)", Color3.fromRGB(200, 50, 50), 385)
 BtnDumpScripts.MouseButton1Click:Connect(function()
     if not writefile or not getscriptbytecode then
         StatusBar.Text = "Status: ❌ Executor lacks write/decompile support."
@@ -246,7 +247,8 @@ BtnDumpScripts.MouseButton1Click:Connect(function()
                 
                 if success and bytecode and bytecode ~= "" then
                     local safeName = sanitizeFileName(obj.Name)
-                    local fileName = dumpFolder .. "/" .. safeName .. "_" .. math.random(1000, 9999) .. ".luau"
+                    -- 🔧 CAMBIO: Extensión cambiada de ".luau" a ".lua"
+                    local fileName = dumpFolder .. "/" .. safeName .. "_" .. math.random(1000, 9999) .. ".lua"
                     writefile(fileName, bytecode)
                     count = count + 1
                 end
@@ -266,8 +268,8 @@ BtnDumpScripts.MouseButton1Click:Connect(function()
 end)
 
 -- 3. Open DeX Button
-local BtnDex = createButton("🕵️ 3. Open DeX Explorer", Color3.fromRGB(100, 180, 100), 430) -- Note: adjust position if needed, may overlap status bar, changing to 430 and resizing frame
-MainFrame.Size = UDim2.new(0, 360, 0, 490) -- Resize frame to fit new button
+local BtnDex = createButton("🕵️ 3. Open DeX Explorer", Color3.fromRGB(100, 180, 100), 430)
+MainFrame.Size = UDim2.new(0, 360, 0, 490)
 BtnDex.Position = UDim2.new(0, 15, 0, 430)
 StatusBar.Position = UDim2.new(0, 15, 0, 475)
 
